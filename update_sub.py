@@ -69,27 +69,35 @@ FAST_ORDER = [
 
 # Standalone TV-direct VOD sites (no proxy needed, Android 6 TLS/HTTP verified)
 TV_DIRECT_ORDER = [
-    "caiji.moduapi.cc",   # 魔都动漫
-    "api.ukuapi88.com",   # U酷影视
-    "www.huyaapi.com",    # 虎牙资源
-    "bfzy.tv",            # 暴风资源 (http://apibfzy.com)
-    "www.hongniuzy.com",  # 红牛资源
-    "iqiyizyapi.com",     # 爱奇艺
-    "api.guangsuapi.com", # 光速资源
-    "ffzyapi.com",        # 非凡资源
-    "www.moduzy.net",     # 魔都资源
-    "www.haohuazy.com",   # 豪华资源
-    "jszyapi.com",        # 极速资源
-    "360zy.com",          # 360资源
+    "api.changzhang.tv",  # 厂长资源  1687 KB/s
+    "caiji.moduapi.cc",   # 魔都动漫   663 KB/s
+    "api.ukuapi88.com",   # U酷影视    661 KB/s
+    "www.huyaapi.com",    # 虎牙资源   653 KB/s
+    "lzizy.net",          # 量子资源   568 KB/s (via https://lzizy.net)
+    "caiji.mgzyapi.com",  # 芒果木瓜   521 KB/s
+    "dyttzyapi.com",      # 电影天堂   506 KB/s (via http://api.dyttcj.com)
+    "bfzy.tv",            # 暴风资源   363 KB/s (via http://apibfzy.com)
+    "www.hongniuzy.com",  # 红牛资源   362 KB/s
+    "iqiyizyapi.com",     # 爱奇艺     312 KB/s
+    "api.guangsuapi.com", # 光速资源   303 KB/s
+    "ffzyapi.com",        # 非凡资源   295 KB/s
+    "www.moduzy.net",     # 魔都资源   292 KB/s
+    "www.haohuazy.com",   # 豪华资源   193 KB/s
+    "jszyapi.com",        # 极速资源   149 KB/s
+    "360zy.com",          # 360资源    峰值1622 KB/s
 ]
 
 # Overrides / extra entries specifically for TV-direct mode
 TV_DIRECT_OVERRIDES = {
-    "www.huyaapi.com":  {"name": "🎬虎牙资源", "api": "https://www.huyaapi.com/api.php/provide/vod"},
-    "bfzy.tv":          {"name": "🎬暴风资源", "api": "http://apibfzy.com/api.php/provide/vod"},
-    "www.haohuazy.com": {"name": "🎬豪华资源", "api": "https://hhzyapi.com/api.php/provide/vod"},
-    "jszyapi.com":      {"name": "🎬极速资源", "api": "https://jszyapi.com/api.php/provide/vod"},
-    "360zy.com":        {"name": "🎬360 资源", "api": "https://360zyzz.com/api.php/provide/vod"},
+    "api.changzhang.tv": {"name": "🎬厂长资源", "api": "https://api.changzhang.tv/api.php/provide/vod"},
+    "www.huyaapi.com":   {"name": "🎬虎牙资源", "api": "https://www.huyaapi.com/api.php/provide/vod"},
+    "lzizy.net":         {"name": "🎬量子资源", "api": "https://lzizy.net/api.php/provide/vod"},
+    "caiji.mgzyapi.com": {"name": "🎬芒果木瓜", "api": "https://caiji.mgzyapi.com/api.php/provide/vod"},
+    "dyttzyapi.com":     {"name": "🎬电影天堂", "api": "http://api.dyttcj.com/api.php/provide/vod"},
+    "bfzy.tv":           {"name": "🎬暴风资源", "api": "http://apibfzy.com/api.php/provide/vod"},
+    "www.haohuazy.com":  {"name": "🎬豪华资源", "api": "https://hhzyapi.com/api.php/provide/vod"},
+    "jszyapi.com":       {"name": "🎬极速资源", "api": "https://jszyapi.com/api.php/provide/vod"},
+    "360zy.com":         {"name": "🎬360 资源", "api": "https://360zyzz.com/api.php/provide/vod"},
 }
 
 BLOCKED_SITES = {
