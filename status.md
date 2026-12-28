@@ -1,6 +1,6 @@
 # TV Subscription Auto-Update Status
 
-- **Last updated**: `2026-12-29 01:12:58 +08:00`
+- **Last updated**: `2026-12-29 01:18:28 +08:00`
 - **TV-direct VOD sites**: `12`
 - **Full fast VOD sites**: `15`
 - **IPTV live sources**: `7`
@@ -26,10 +26,10 @@
 
 | Key | Name | Status | Latency |
 |---|---|---|---|
-| `iptv_cn` | IPTV 中国大陆 | OK | 1646ms |
-| `iptv_hk` | IPTV 香港 | OK | 656ms |
-| `iptv_tw` | IPTV 台湾 | OK | 7742ms |
-| `vbskycn` | vbskycn IPv4 | OK | 1731ms |
-| `suxuang` | suxuang IPv4 | OK | 596ms |
-| `guovin` | Guovin 精选 | OK | 657ms |
-| `chinaiptv` | ChinaIPTV 实时 | OK | 702ms |
+| `iptv_cn` | IPTV 中国大陆 | OK | 82ms |
+| `iptv_hk` | IPTV 香港 | OK | 391ms |
+| `iptv_tw` | IPTV 台湾 | OK | 234ms |
+| `vbskycn` | vbskycn IPv4 | OK | 46ms |
+| `suxuang` | suxuang IPv4 | OK | 44ms |
+| `guovin` | Guovin 精选 | OK | 44ms |
+| `chinaiptv` | ChinaIPTV 实时 | OK | 39ms |
