@@ -71,6 +71,7 @@ FAST_ORDER = [
 # Prioritized by real TV-direct DNS health + speed/bitrate headroom
 TV_DIRECT_ORDER = [
     "lzizy.net",          # 量子资源  3462 KB/s (42ms, 5.4x headroom)
+    "jszyapi.com",        # 极速资源  2980 KB/s (1.3Mbps low bitrate, via unblocked www.jisuzy.com)
     "www.moduzy.net",     # 魔都资源  1854 KB/s (6.8x headroom)
     "api.guangsuapi.com", # 光速资源  1006 KB/s (1.3Mbps low bitrate, 6.0x headroom)
     "bfzy.tv",            # 暴风资源  2608 KB/s (42ms, via http://apibfzy.com)
@@ -85,7 +86,6 @@ TV_DIRECT_ORDER = [
     "ffzyapi.com",        # 非凡资源   383 KB/s
     "dyttzyapi.com",      # 电影天堂   506 KB/s (via http://api.dyttcj.com)
     "360zy.com",          # 360资源    931 KB/s
-    "jszyapi.com",        # 极速资源   (API currently DNS-polluted on TV, kept as fallback)
 ]
 
 # Overrides / extra entries specifically for TV-direct mode
@@ -97,8 +97,19 @@ TV_DIRECT_OVERRIDES = {
     "dyttzyapi.com":     {"name": "🎬电影天堂", "api": "http://api.dyttcj.com/api.php/provide/vod"},
     "bfzy.tv":           {"name": "🎬暴风资源", "api": "http://apibfzy.com/api.php/provide/vod"},
     "www.haohuazy.com":  {"name": "🎬豪华资源", "api": "https://hhzyapi.com/api.php/provide/vod"},
-    "jszyapi.com":       {"name": "🎬极速资源", "api": "https://jszyapi.com/api.php/provide/vod"},
+    "jszyapi.com":       {"name": "🎬极速资源", "api": "https://www.jisuzy.com/api.php/provide/vod"},
     "360zy.com":         {"name": "🎬360 资源", "api": "https://360zyzz.com/api.php/provide/vod"},
+}
+
+# Verified TV-direct backup domains if primary domain fails health check
+TV_DIRECT_FALLBACK_APIS = {
+    "jszyapi.com": [
+        "https://jisuzy.com/api.php/provide/vod",
+        "https://www.jszy666.com/api.php/provide/vod",
+        "https://www.jszy333.com/api.php/provide/vod",
+        "https://jisuziyuan.com/api.php/provide/vod",
+        "https://jisuzy.tv/api.php/provide/vod",
+    ],
 }
 
 BLOCKED_SITES = {
@@ -240,14 +251,22 @@ def main() -> int:
         if k not in direct_pool:
             continue
         item = dict(direct_pool[k])
-        api = item.get("api", "")
-        ok, ms, msg = check_vod_site(api)
-        checked[api] = (ok, ms, msg)
-        print(f"  [{'OK' if ok else 'DROP'}] {k:20s} {item.get('name','')} ({ms}ms) {msg}")
+        candidates = [item.get("api", "")] + TV_DIRECT_FALLBACK_APIS.get(k, [])
+        ok, ms, msg, chosen_api = False, 0, "no api", item.get("api", "")
+        for cand_api in candidates:
+            if not cand_api:
+                continue
+            ok, ms, msg = check_vod_site(cand_api)
+            checked[cand_api] = (ok, ms, msg)
+            if ok:
+                chosen_api = cand_api
+                break
+        item["api"] = chosen_api
+        print(f"  [{'OK' if ok else 'DROP'}] {k:20s} {item.get('name','')} ({ms}ms) {msg} [{chosen_api}]")
         if ok:
             direct_final[k] = item
         else:
-            direct_dropped.append((k, item.get("name", ""), api, msg))
+            direct_dropped.append((k, item.get("name", ""), chosen_api, msg))
 
     # Safety guard: if CI network had a widespread outage, keep previous sub-direct.txt
     prev_direct = load_previous_cfg(os.path.join(HERE, "sub-direct.txt"))
