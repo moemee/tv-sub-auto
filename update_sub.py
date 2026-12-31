@@ -68,24 +68,22 @@ FAST_ORDER = [
 ]
 
 # Standalone TV-direct VOD sites (no proxy needed, Android 6 TLS/HTTP verified)
-# Prioritized by real TV-direct DNS health + speed/bitrate headroom
+# Prioritized by real 22:50 evening-peak TV headroom (sustained speed / actual bitrate)
 TV_DIRECT_ORDER = [
-    "lzizy.net",          # 量子资源  3462 KB/s (42ms, 5.4x headroom)
-    "jszyapi.com",        # 极速资源  2980 KB/s (1.3Mbps low bitrate, via unblocked www.jisuzy.com)
-    "www.moduzy.net",     # 魔都资源  1854 KB/s (6.8x headroom)
-    "api.guangsuapi.com", # 光速资源  1006 KB/s (1.3Mbps low bitrate, 6.0x headroom)
-    "bfzy.tv",            # 暴风资源  2608 KB/s (42ms, via http://apibfzy.com)
-    "caiji.moduapi.cc",   # 魔都动漫   818-1067 KB/s
-    "api.changzhang.tv",  # 厂长资源   404-1687 KB/s
-    "api.ukuapi88.com",   # U酷影视    716 KB/s
-    "www.huyaapi.com",    # 虎牙资源   747 KB/s
-    "www.haohuazy.com",   # 豪华资源   830 KB/s (1.3Mbps, 5.0x headroom)
-    "www.hongniuzy.com",  # 红牛资源   812 KB/s (1.3Mbps, 4.9x headroom)
-    "caiji.mgzyapi.com",  # 芒果木瓜   521 KB/s
-    "iqiyizyapi.com",     # 爱奇艺     557 KB/s (1.1Mbps, 4.1x headroom)
-    "ffzyapi.com",        # 非凡资源   383 KB/s
-    "dyttzyapi.com",      # 电影天堂   506 KB/s (via http://api.dyttcj.com)
-    "360zy.com",          # 360资源    931 KB/s
+    "api.changzhang.tv",  # 厂长资源  2304 KB/s (7.53x headroom, domestic Telecom CDN!)
+    "api.ukuapi88.com",   # U酷影视    454 KB/s (1.97x headroom, 1.88 Mbps)
+    "ffzyapi.com",        # 非凡资源   652 KB/s (1.81x headroom, 2.95 Mbps)
+    "lzizy.net",          # 量子资源   389 KB/s (1.79x headroom, 1.79 Mbps)
+    "caiji.moduapi.cc",   # 魔都动漫   592 KB/s (1.74x headroom)
+    "www.moduzy.net",     # 魔都资源   513 KB/s (1.48x headroom)
+    "dyttzyapi.com",      # 电影天堂   445 KB/s (1.34x headroom, via http://api.dyttcj.com)
+    "caiji.mgzyapi.com",  # 芒果木瓜   319 KB/s (1.27x headroom)
+    "bfzy.tv",            # 暴风资源   off-peak 2608 KB/s, peak 270 KB/s (via http://apibfzy.com)
+    "jszyapi.com",        # 极速资源   off-peak 2980 KB/s (via unblocked www.jisuzy.com)
+    "api.guangsuapi.com", # 光速资源   off-peak 1006 KB/s
+    "www.huyaapi.com",    # 虎牙资源   off-peak  747 KB/s
+    "www.haohuazy.com",   # 豪华资源   off-peak  830 KB/s
+    "www.hongniuzy.com",  # 红牛资源   off-peak  812 KB/s
 ]
 
 # Overrides / extra entries specifically for TV-direct mode
